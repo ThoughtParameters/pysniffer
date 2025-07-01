@@ -1,0 +1,17 @@
+# dev-requirements.txt
+# For development environments. These are installed via pyproject.toml [project.optional-dependencies].
+# This file is for compatibility with tools that expect it.
+
+# Core Dependencies
+-r requirements.txt
+
+# Testing
+pytest
+pytest-cov
+
+# Linting & Formatting
+flake8
+black
+mypy
+isort
+

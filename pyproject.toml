@@ -1,0 +1,65 @@
+# pyproject.toml
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pysniffer"
+version = "0.0.1"
+authors = [
+  { name="Jason Miller", email="jason.miller@thoughtparameters.com" },
+]
+description = "A full-featured packet sniffer in Python."
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Topic :: System :: Networking",
+    "Topic :: Security",
+]
+dependencies = [
+    "scapy",
+    "rich",
+]
+
+[project.urls]
+Homepage = "https://github.com/ThoughtParameters/pysniffer"
+Issues = "https://github.com/ThoughtParameters/pysniffer/issues"
+
+[project.scripts]
+pysniffer = "pysniffer.__main__:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "flake8",
+    "black",
+    "mypy",
+    "isort",
+]
+test = [
+    "pytest",
+    "pytest-cov",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.isort]
+profile = "black"
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+ignore_missing_imports = true

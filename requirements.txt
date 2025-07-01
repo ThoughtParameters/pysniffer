@@ -1,0 +1,6 @@
+# requirements.txt
+# For production environments. These are installed via pyproject.toml.
+# This file is for compatibility with tools that expect it.
+
+scapy
+rich

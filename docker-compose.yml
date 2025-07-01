@@ -1,0 +1,23 @@
+# docker-compose.yml
+
+version: '3.8'
+
+services:
+  pysniffer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pysniffer:latest
+    container_name: pysniffer_app
+    # --net=host is required for the sniffer to access the host's network interfaces.
+    # This is less secure than creating a macvlan network, but simpler for this example.
+    # For production, consider more secure network configurations.
+    network_mode: "host"
+    # Keep the container running interactively
+    stdin_open: true
+    tty: true
+    # Example command to run on start: sniff on all interfaces for 10 packets
+    # You can override this from the command line, e.g.,
+    # docker-compose run --rm pysniffer -i eth0 -f "udp"
+    # command: ["-c", "10"] # Example command
+    command: ["-i", "any", "-c", "100"] # Sniff on all interfaces for 100 packets
