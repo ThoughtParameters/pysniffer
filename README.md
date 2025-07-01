@@ -19,7 +19,7 @@ The project is structured as a standard Python package, is easily installable, a
 You can install `pysniffer` directly from the source code.
 
 ```bash
-git clone [https://github.com/ThoughtParameters/pysniffer.git](https://github.com/ThoughtParamters/pysniffer.git)
+git clone https://github.com/ThoughtParameters/pysniffer.git
 cd pysniffer
 pip install .
 ```
@@ -30,9 +30,10 @@ After installation, the pysniffer command will be available in your shell.UsageN
 sudo pysniffer
 ```
 
-Advanced Usage# Sniff on a specific interface (e.g., eth0)
+**Advanced Usage**:
 
 ```bash
+# Sniff on a specific interface (e.g., eth0)
 sudo pysniffer -i eth0
 ```
 
@@ -60,7 +61,7 @@ The following steps will guide you through setting up a development environment.
 1. Clone the Repository
 
     ```bash
-    git clone [https://github.com/ThoughtParameters/pysniffer.git](https://github.com/ThoughtParameters/pysniffer.git)
+    git clone https://github.com/ThoughtParameters/pysniffer.git
     cd pysniffer
     ```
 
@@ -175,6 +176,7 @@ make docker-compose-down
 
 ## Project Structure
 
+```bash
 pysniffer/
 ├── .github/              # GitHub Actions Workflows
 ├── .gitignore            # Files to ignore in git
@@ -192,3 +194,4 @@ pysniffer/
 │       └── sniffer.py    # Core sniffer logic
 └── tests/
     └── test_sniffer.py   # Unit tests
+```
