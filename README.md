@@ -10,9 +10,21 @@ The project is structured as a standard Python package, is easily installable, a
 - **Rich Formatting**: Beautifully formatted and color-coded output in the terminal.
 - **Cross-Platform**: Runs on Linux, macOS, and Windows.
 - **BPF Filtering**: Use standard BPF syntax to filter for specific traffic.
+- **Save to PCAP**: Save captured packets to a `.pcap` file for offline analysis.
 - **Easy to Use**: Simple command-line interface.
 - **Containerized**: Includes `Dockerfile` and `docker-compose.yml` for easy deployment.
 - **Well-Tested**: Unit tests to ensure reliability.
+
+### Supported Protocols
+
+`pysniffer` can parse and display information for the following protocols:
+
+- ARP
+- TCP (with flags)
+- UDP
+- ICMP
+- DNS
+- HTTP
 
 ## Installation
 
@@ -48,8 +60,11 @@ sudo pysniffer -c 50
 ```
 
 ```bash
+# Save captured packets to a file
+sudo pysniffer -s capture.pcap
+
 # Combine all options
-sudo pysniffer -i wlan0 -f "udp and port 53" -c 100
+sudo pysniffer -i wlan0 -f "udp and port 53" -c 100 -s capture.pcap
 ```
 
 Press Ctrl+C at any time to stop the sniffer.
